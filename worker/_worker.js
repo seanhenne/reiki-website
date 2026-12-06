@@ -134,7 +134,7 @@ async function travelLookup(request, env) {
     const sec = od && od.routes && od.routes[0] && od.routes[0].duration;
     if (typeof sec !== "number") return fallback("osrm");
     const minutes = Math.round(sec / 60);
-    const tier = sec <= 45 * 60 ? "near" : "far";
+    const tier = sec <= 30 * 60 ? "near" : "far";
     return new Response(JSON.stringify({minutes, tier}), {status:200, headers});
   } catch (e) {
     return fallback("error");
