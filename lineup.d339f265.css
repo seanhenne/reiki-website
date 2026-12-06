@@ -1,0 +1,61 @@
+/* Scoped lineup: Techniques, option cards, homepage disclaimer. Does not edit v4 css. */
+.tech-cards .tech-lead{max-width:40rem;margin:0 0 1.5rem}
+.tech-card>summary{
+  display:flex;
+  align-items:center;
+  width:100%;
+  box-sizing:border-box;
+}
+.tech-card>summary .tech-name{
+  flex:1 1 auto;
+  min-width:0;
+}
+.tech-card .tech-body,.qa .tech-body{padding:0 0 1.15rem;max-width:42rem}
+.tech-card .tech-body p,.qa .tech-body p{margin:0 0 .85rem}
+.tech-card .tech-body p:last-child{margin-bottom:0}
+.choice-grid{display:grid;gap:1.25rem;margin:1.25rem 0;grid-template-columns:1fr}
+.choice-grid.one{max-width:28rem}
+@media(min-width:768px){
+  .choice-grid.two{grid-template-columns:1fr 1fr}
+  .choice-grid.three,.choice-grid.four{grid-template-columns:1fr 1fr}
+}
+@media(min-width:1024px){
+  .choice-grid.three{grid-template-columns:1fr 1fr 1fr}
+  .choice-grid.four{grid-template-columns:1fr 1fr 1fr 1fr}
+}
+.choice-card{border:1px solid var(--line,#d5dbe0);padding:1.1rem 1.15rem;background:#fff}
+.choice-card h2,.choice-card h3{margin-top:0}
+.choice-card .price{margin:.15rem 0 .55rem}
+.choice-card .actions{margin-top:.85rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.apply-box{border:1px solid var(--line,#d5dbe0);padding:1.15rem 1.2rem;margin:1rem 0 0;max-width:42rem}
+.apply-box label{display:block;margin:.7rem 0 .35rem}
+.apply-box input,.apply-box select,.apply-box textarea{width:100%;max-width:36rem;padding:.45rem .55rem}
+.apply-box textarea{min-height:7rem}
+.home-disclaimer{padding-top:1.1rem;padding-bottom:1.6rem}
+.home-disclaimer h2{font-size:clamp(18px,2.2vw,22px);margin:0 0 .55rem}
+.home-disclaimer p{margin:0;max-width:40rem}
+
+
+/* 2026-12-06 visual follow-up: tighten Book-to-Techniques (and in-between) gaps; homepage Policies/Disclaimer layout. */
+#book{padding-bottom:56px}
+#book ~ .band{padding-top:56px}
+#book ~ .band:has(+ .band){padding-bottom:56px}
+@media (max-width:760px){
+  #book{padding-bottom:40px}
+  #book ~ .band{padding-top:40px}
+  #book ~ .band:has(+ .band){padding-bottom:40px}
+}
+
+.home-policies-and-disclaimer .wrap{max-width:1280px}
+.home-policies-grid{display:grid;gap:2.75rem}
+@media (min-width:900px){
+  .home-policies-grid{grid-template-columns:1fr 1fr;gap:3.25rem 4.5rem;align-items:start}
+}
+.home-policies .eyebrow,
+.home-disclaimer .eyebrow{margin:0 0 1.15rem}
+.home-policies h2,
+.home-disclaimer h2{margin:0 0 .7rem;font-size:clamp(32px,4.2vw,56px);line-height:1.08;letter-spacing:-.012em}
+.home-policies p,
+.home-disclaimer p:not(.eyebrow){margin:0 0 .85rem;max-width:40rem}
+.home-policies p:last-child,
+.home-disclaimer p:last-child{margin-bottom:0}
