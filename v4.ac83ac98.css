@@ -1,0 +1,569 @@
+
+/* Metric-matched fallbacks so the home hero card does not reflow on font swap */
+@font-face{
+  font-family:"Libre Bodoni Fallback";
+  src:local("Georgia"),local("Palatino Linotype"),local("Palatino"),local("Times New Roman");
+  size-adjust:118%;
+  ascent-override:90%;
+  descent-override:22%;
+  line-gap-override:0%;
+}
+@font-face{
+  font-family:"Red Hat Text Fallback";
+  src:local("Helvetica Neue"),local("Segoe UI"),local("Arial"),local("Helvetica");
+  size-adjust:105%;
+  ascent-override:94%;
+  descent-override:24%;
+  line-gap-override:0%;
+}
+/* v4 full-site image layer (preview only) */
+.v3 .v4-photo,.v3 .v4-dark{position:relative;overflow:hidden;isolation:isolate}
+.v3 .v4-photo>picture.bg,.v3 .v4-dark>picture.bg,.v3 .v4-edit>picture.bg{position:absolute;inset:0;z-index:-2;margin:0}
+.v3 .v4-photo>picture.bg img,.v3 .v4-dark>picture.bg img,.v3 .v4-edit>picture.bg img{width:100%;height:100%;object-fit:cover;display:block}
+.v3 .book-strip.v4-photo{background:#1F2330;padding:88px 0}
+.v3 .v4-photo::after,.v3 .v4-dark::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(24,28,40,.72) 0%,rgba(24,28,40,.84) 100%)}
+/* editorial photo band: full-bleed, text-free */
+.v3 .v4-edit{position:relative;overflow:hidden;isolation:isolate;height:clamp(240px,36vw,520px);background:#2b303b}
+/* split image/text */
+.v3 .v4-split>.v4-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,80px);max-width:1180px;align-items:start}
+.v3 .v4-split>.v4-grid>*{grid-column:2;min-width:0}
+.v3 .v4-split>.v4-grid>.v4-fig{grid-column:1;grid-row:1/span 40;position:sticky;top:104px;margin:0}
+.v3 .v4-split.flip>.v4-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.v3 .v4-split.flip>.v4-grid>*{grid-column:1}
+.v3 .v4-split.flip>.v4-grid>.v4-fig{grid-column:2}
+.v3 .v4-fig picture,.v3 .v4-fig img{display:block;width:100%}
+.v3 .v4-fig img{aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:2px;box-shadow:0 18px 40px rgba(31,35,48,.16)}
+.v3 .v4-fig.v4-own img,.v3 .v4-fig.v4-own .studio-photo{aspect-ratio:4/5;object-fit:cover;margin:0;max-width:none}
+.v3 .v4-class .v4-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(28px,4vw,64px);align-items:center}
+.v3 .v4-class .v4-grid>.v4-fig{margin:0}
+.v3 .v4-prose>.v4-grid>.prose{max-width:680px}
+@media (max-width:900px){
+ .v3 .v4-split>.v4-grid,.v3 .v4-split.flip>.v4-grid,.v3 .v4-class .v4-grid{grid-template-columns:1fr}
+ .v3 .v4-split>.v4-grid>*,.v3 .v4-split.flip>.v4-grid>*{grid-column:1}
+ .v3 .v4-split>.v4-grid>.v4-fig,.v3 .v4-split.flip>.v4-grid>.v4-fig{grid-column:1;grid-row:auto;position:static;margin:0 0 28px}
+ .v3 .v4-book>.v4-grid>.v4-fig{order:2;margin:28px 0 0}
+ .v3 .v4-fig img,.v3 .v4-fig.v4-own img{aspect-ratio:4/3}
+}
+/* dark photo section (Madie: how it works) */
+.v3 .v4-dark{background:#1b2030;color:#fff}
+.v3 .v4-dark::after{background:linear-gradient(180deg,rgba(14,18,32,.62) 0%,rgba(14,18,32,.78) 100%)}
+.v3 .v4-dark h2,.v3 .v4-dark h3,.v3 .v4-dark p,.v3 .v4-dark li,.v3 .v4-dark .eyebrow,.v3 .v4-dark a{color:#fff}
+.v3 .v4-dark .eyebrow::before{background:#fff}
+.v3 .v4-dark .btn{border-color:#fff;color:#fff}
+/* light textures instead of flat tinted blocks */
+.v3 .band.alt,.v3 .band-soft,.v3 .depth{background:linear-gradient(rgba(238,242,242,.94),rgba(238,242,242,.94)),url(images/wbg-palm-shadow-1024.webp) center/cover no-repeat}
+@supports (background-image:image-set(url(a.avif) type("image/avif"))){
+ .v3 .band.alt,.v3 .band-soft,.v3 .depth{background:linear-gradient(rgba(238,242,242,.94),rgba(238,242,242,.94)),image-set(url(images/wbg-palm-shadow-1024.avif) type("image/avif"),url(images/wbg-palm-shadow-1024.webp) type("image/webp")) center/cover no-repeat}
+}
+.v3 .photo-acc.band.alt{background:var(--mist)}
+
+/* "Enlightenment as a new luxury" home band (preview, 2026-11-27) */
+.v3 .v4-peace{min-height:clamp(320px,44vw,560px);display:flex;align-items:center;text-align:center;background:#1F2330;padding:72px 0}
+.v3 .v4-peace .wrap{max-width:900px}
+.v3 .v4-peace h2{color:#fff;font-size:clamp(40px,6.4vw,88px);line-height:1.04;letter-spacing:-.015em;margin:0 0 .35em}
+.v3 .v4-peace p{color:#fff;font-size:clamp(17px,1.6vw,20px);margin:0 auto;max-width:34em}
+/* Home "Services" photo header replaces the compact price list (preview, 2026-11-27) */
+/* Sean 10:17 PM: no dark overlay; black title on the bright crystal photo */
+.v3 .v4-svc-head{min-height:clamp(220px,26vw,360px);display:flex;align-items:flex-end;background:#efe8ef;padding:56px 0 44px}
+.v3 .v4-svc-head h2{color:#000;font-size:clamp(44px,6vw,84px);line-height:1;margin:0;letter-spacing:-.015em}
+.v3 .v4-photo.v4-svc-head::after{content:none;background:none}
+.v3 .photo-acc .acc-sum .acc-line{display:block;color:#fff;font-size:clamp(15px,1.4vw,18px);line-height:1.45;margin-top:.5em;max-width:34em;font-family:inherit}
+.v3 .sub-note{margin:10px 0 0;font-size:14px}
+/* Home hero slideshow: stacked image layers only; the frost card sits outside .hero-stage */
+.hero-atelier .hero-stage picture{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.3s ease;z-index:0}
+.hero-atelier .hero-stage picture.is-on{opacity:1;z-index:1}
+.hero-atelier .hero-slides{position:absolute;inset:0}
+.hero-atelier .hero-stage img,.hero-atelier .hero-stage .hero-bg{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:700px){.hero-atelier .hero-stage img{object-position:var(--pos-m,50% 50%)!important}}
+/* Sean 10:39 AM: no dark shader over photos. Luxe frosted-cream text cards. */
+.v3{
+  --frost-ink:#1d1d1f;
+  --frost-ink2:#3a3a3c;
+  --frost-cream:#faf7f0;
+  --frost-bg:rgba(250,247,240,.68);
+  --frost-bg-solid:rgba(250,247,240,.94);
+  --frost-line:rgba(201,169,110,.6);
+}
+.v3 .hero-atelier::after,
+.v3 .hero-over::before,
+.v3 .page-hero::after,
+.v3 .v4-photo::after,
+.v3 .v4-dark::after,
+.v3 .img-band::after,
+.v3 .v3-band::after,
+.v3 .photo-sec::before,
+.v3 .card.img-card::after,
+.v3 .photo-acc .acc>.acc-sum::after{content:none!important;background:none!important}
+.v3 .hero-over h1,.v3 .hero-over .lede,.v3 .hero-over .eyebrow,
+.v3 .page-hero h1,.v3 .page-hero .lede,.v3 .page-hero .eyebrow,.v3 .page-hero .crumbs,.v3 .page-hero a,
+.v3 .v4-peace h2,.v3 .v4-peace p,
+.v3 .book-strip,.v3 .book-strip p,.v3 .book-strip .eyebrow,.v3 .book-strip .bs-line,
+.v3 .v4-dark h2,.v3 .v4-dark h3,.v3 .v4-dark p,.v3 .v4-dark li,.v3 .v4-dark .eyebrow,
+.v3 .band-over,.v3 .band-over .eyebrow,.v3 .band-over .band-line,.v3 .band-over a,
+.v3 .photo-sec h2,.v3 .photo-sec p,.v3 .photo-sec a,.v3 .photo-sec strong,.v3 .photo-sec .eyebrow,
+.v3 .v4-svc-head h2{text-shadow:none}
+
+/* Site-wide metric-matched families so header/nav typography does not shift on swap */
+html.v3, .v3 body, .v3{
+  font-family:"Red Hat Text","Red Hat Text Fallback","Source Sans 3",system-ui,sans-serif;
+}
+.v3 h1,.v3 h2,.v3 h3,.v3 .brand-name{
+  font-family:"Libre Bodoni","Libre Bodoni Fallback","Bodoni Moda",Georgia,serif;
+}
+/* Shared frosted-glass / cream card */
+.v3 .frost,
+.v3 .page-hero-over,
+.v3 .band-over,
+.v3 .v4-peace .wrap,
+.v3 .book-strip .bs-row,
+.v3 .v4-svc-head .wrap{
+  background:var(--frost-bg-solid);
+  border:1px solid var(--frost-line);
+  padding:32px 36px;
+  color:var(--frost-ink);
+  max-width:36rem;
+  box-shadow:0 18px 50px rgba(29,29,31,.08);
+}
+.v3 .book-strip .bs-row{max-width:1180px;width:100%}
+.v3 .v4-svc-head .wrap{max-width:max-content;padding:18px 28px}
+@supports ((-webkit-backdrop-filter:blur(16px)) or (backdrop-filter:blur(16px))){
+  .v3 .frost,
+  .v3 .page-hero-over,
+  .v3 .band-over,
+  .v3 .v4-peace .wrap,
+  .v3 .book-strip .bs-row,
+  .v3 .v4-svc-head .wrap{
+    background:var(--frost-bg);
+    -webkit-backdrop-filter:blur(16px) saturate(1.2);
+    backdrop-filter:blur(16px) saturate(1.2);
+  }
+}
+.v3 .frost h1,.v3 .page-hero-over h1,.v3 .v4-peace h2,.v3 .v4-svc-head h2{color:var(--frost-ink);text-shadow:none}
+.v3 .frost .eyebrow,.v3 .page-hero-over .eyebrow,.v3 .band-over .eyebrow,.v3 .book-strip .eyebrow,.v3 .v4-peace .eyebrow,.v3 .v4-dark .eyebrow,.v3 .photo-sec .eyebrow{color:var(--frost-ink2);letter-spacing:.16em}
+.v3 .frost .eyebrow::before,.v3 .page-hero-over .eyebrow::before,.v3 .band-over .eyebrow::before,.v3 .book-strip .eyebrow::before,.v3 .v4-peace .eyebrow::before,.v3 .page-hero .eyebrow::before{background:#c9a96e}
+.v3 .frost .lede,.v3 .page-hero-over .lede,.v3 .band-over .band-line,.v3 .v4-peace p,.v3 .book-strip .bs-line{color:var(--frost-ink2);text-shadow:none}
+.v3 .page-hero,.v3 .page-hero h1,.v3 .page-hero .lede,.v3 .page-hero .eyebrow,.v3 .page-hero .crumbs,.v3 .page-hero a,
+.v3 .page-hero .crumbs a,.v3 .madie-page .page-hero .crumb a{color:var(--frost-ink)}
+.v3 .band-over .band-line,.v3 .band-over a,.v3 .img-band .band-line,.v3 .img-band .eyebrow,.v3 .link-more.light{color:var(--frost-ink)}
+.v3 .link-more.light{border-bottom-color:var(--frost-ink)}
+
+/* Buttons on a cream card: site primary + secondary */
+.v3 .frost .btn-light,.v3 .book-strip .btn-light,.v3 .page-hero-over .btn-light{
+  background:var(--frost-ink);color:var(--frost-cream);border-color:var(--frost-ink)
+}
+.v3 .frost .btn-light:hover,.v3 .book-strip .btn-light:hover,.v3 .page-hero-over .btn-light:hover{
+  background:transparent;color:var(--frost-ink)
+}
+.v3 .frost .btn-line-light,.v3 .book-strip .btn-line-light{
+  background:transparent;color:var(--frost-ink);border-color:var(--frost-ink)
+}
+.v3 .frost .btn-line-light:hover,.v3 .book-strip .btn-line-light:hover{
+  background:var(--frost-ink);color:var(--frost-cream)
+}
+.v3 .book-strip .bs-contact a{color:var(--frost-ink)}
+
+/* Home hero: one fixed card position; only the photos crossfade */
+.v3 .hero-atelier{
+  color:var(--frost-ink);background:#d9d4c8;
+  height:min(88svh,860px);min-height:min(88svh,860px);
+  display:block;overflow:hidden;
+}
+.v3 .hero-stage{position:absolute;inset:0}
+.v3 .hero-over{
+  position:absolute;z-index:2;isolation:isolate;
+  left:max(24px, calc((100% - 1160px) / 2));
+  bottom:56px;top:auto;right:auto;
+  width:min(34rem, calc(100% - 48px));
+  margin:0;padding:0;text-align:left;
+  display:block;max-width:none;
+}
+.v3 .hero-over .frost{
+  margin:0;text-align:left;width:100%;box-sizing:border-box;
+  font-family:"Red Hat Text","Red Hat Text Fallback","Source Sans 3",system-ui,sans-serif;
+}
+.v3 .hero-over .frost .eyebrow,
+.v3 .hero-over .frost .lede,
+.v3 .hero-over .frost .btn{
+  font-family:"Red Hat Text","Red Hat Text Fallback","Source Sans 3",system-ui,sans-serif;
+}
+.v3 .hero-over .frost .eyebrow{margin:0 0 .55em;line-height:1.35;min-height:1.35em}
+.v3 .hero-over .frost h1{
+  margin:0 0 .32em;font-size:clamp(36px,4.4vw,68px);line-height:1.12;
+  min-height:calc(3 * 1.12em);
+  font-family:"Libre Bodoni","Libre Bodoni Fallback","Bodoni Moda",Georgia,serif;
+}
+.v3 .hero-over .frost .lede{margin:0;max-width:none;line-height:1.5;min-height:calc(2 * 1.5em)}
+.v3 .hero-over .frost .hero-ledes .lede{margin:0 0 0.85em;min-height:0}
+.v3 .hero-over .frost .hero-ledes .lede:last-child{margin-bottom:0}
+.v3 .hero-over .hero-actions{justify-content:flex-start;margin-top:28px;min-height:44px}
+
+/* Page heroes, quote band, photo bands, book strip: same card, left (quote centered) */
+.v3 .page-hero{color:var(--frost-ink);background:#d9d4c8;align-items:flex-end}
+.v3 .page-hero-over{position:relative;z-index:1;padding:36px 40px;margin:0 24px 48px;width:100%}
+.v3 .v4-peace{display:flex;align-items:center;justify-content:center;text-align:center;background:#d9d4c8;padding:72px 24px;min-height:clamp(320px,44vw,560px)}
+.v3 .v4-peace .wrap{text-align:center;margin-left:auto;margin-right:auto}
+.v3 .v4-peace h2{color:var(--frost-ink);font-size:clamp(36px,5.4vw,72px)}
+.v3 .v4-peace p{color:var(--frost-ink2);margin:0 auto}
+.v3 .img-band{color:var(--frost-ink);background:#d9d4c8}
+.v3 .band-over{position:relative;z-index:1;padding:32px 36px;margin:0 24px 48px;margin-right:auto}
+.v3 .book-strip,.v3 .book-strip.v4-photo{background:#d9d4c8;color:var(--frost-ink);padding:72px 0}
+.v3 .book-strip .bs-row{margin-left:auto;margin-right:auto;box-sizing:border-box}
+.v3 .v4-svc-head{background:#d9d4c8;align-items:flex-end}
+.v3 .v4-svc-head h2{color:var(--frost-ink)}
+.v3 .v4-svc-head .wrap{margin:0 24px 40px}
+
+/* Long text over a photo (Visit, Madie how-it-works): cream panel offset under the photo, all breakpoints */
+.v3 .photo-sec,.v3 .v4-dark{
+  display:flex;flex-direction:column;align-items:stretch;min-height:0;
+  background:var(--frost-cream);color:var(--frost-ink);padding:0 0 48px;overflow:hidden
+}
+.v3 .photo-sec > picture.bg,.v3 .v4-dark > picture.bg{
+  position:relative;inset:auto;width:100%;height:min(52vh,460px);z-index:0
+}
+.v3 .photo-sec > .wrap,.v3 .v4-dark > .wrap{
+  position:relative;z-index:1;margin-top:-44px;background:var(--frost-bg-solid);
+  border:1px solid var(--frost-line);padding:36px 40px;color:var(--frost-ink);
+  box-shadow:0 18px 50px rgba(29,29,31,.08)
+}
+.v3 .photo-sec h2,.v3 .photo-sec p,.v3 .photo-sec a,.v3 .photo-sec strong,.v3 .photo-sec .eyebrow,.v3 .photo-sec .visit-note,
+.v3 .v4-dark h2,.v3 .v4-dark h3,.v3 .v4-dark p,.v3 .v4-dark li,.v3 .v4-dark .eyebrow,.v3 .v4-dark a{color:inherit}
+.v3 .photo-sec .eyebrow,.v3 .v4-dark .eyebrow{color:var(--frost-ink2)}
+.v3 .photo-sec .eyebrow::before,.v3 .v4-dark .eyebrow::before{background:#c9a96e}
+.v3 .v4-dark .btn{border-color:var(--frost-ink);color:var(--frost-ink)}
+
+/* Service cards: cream caption under the photo, no dark strip */
+.v3 .card.img-card{min-height:0;color:var(--frost-ink);background:var(--frost-cream);justify-content:flex-start;display:flex;flex-direction:column}
+.v3 .card.img-card > picture.bg{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4/5;z-index:0}
+.v3 .card.img-card > picture.bg img{width:100%;height:100%;object-fit:cover;display:block}
+.v3 .card.img-card .card-body{position:relative;z-index:1;padding:22px 22px 24px;flex:1 1 auto;background:var(--frost-cream);color:var(--frost-ink)}
+.v3 .card.img-card h3,.v3 .card.img-card .desc,.v3 .card.img-card .price,.v3 .card.img-card .len,.v3 .card.img-card a{color:inherit}
+.v3 .card.img-card .desc,.v3 .card.img-card .len{color:var(--frost-ink2);opacity:1}
+.v3 .card.img-card .link-more{border-bottom:1px solid var(--frost-ink);color:var(--frost-ink)}
+.v3 .card.img-card .btn-line{border-color:var(--frost-ink);color:var(--frost-ink);background:transparent}
+.v3 .card.img-card .btn-line:hover{background:var(--frost-ink);color:var(--frost-cream)}
+.v3 .card.img-card .slots{background:var(--frost-ink);color:var(--frost-cream)}
+@media (min-width:701px){.v3 .card.img-card{min-height:0}}
+
+/* Accordion labels: cream caption under the photo */
+.v3 .photo-acc .acc>.acc-sum{
+  display:grid;grid-template-columns:1fr auto auto;grid-template-rows:auto auto;
+  align-items:center;gap:0 16px;min-height:0;padding:0;color:var(--frost-ink);
+  background:var(--frost-cream);overflow:hidden
+}
+.v3 .photo-acc .acc>.acc-sum > picture.bg{
+  grid-column:1/-1;position:relative;inset:auto;width:100%;height:clamp(200px,32vw,340px);z-index:0
+}
+.v3 .photo-acc .acc>.acc-sum > :not(picture){position:relative;z-index:1}
+.v3 .photo-acc .acc-head{grid-column:1;padding:18px 8px 18px 22px;min-width:0}
+.v3 .photo-acc .acc-meta{padding:18px 0;color:var(--frost-ink2)}
+.v3 .photo-acc .acc-icon{margin:18px 18px 18px 0;border-color:var(--frost-ink);color:var(--frost-ink)}
+.v3 .photo-acc .acc-sum h2,.v3 .photo-acc .acc-sum .acc-meta{color:var(--frost-ink)}
+.v3 .photo-acc .acc-sum .eyebrow,.v3 .photo-acc .acc-sum .acc-line{color:var(--frost-ink2)}
+.v3 .photo-acc .acc-sum .eyebrow::before{background:#c9a96e}
+.v3 .photo-acc .acc-sum .acc-icon::before{border-right-color:var(--frost-ink);border-bottom-color:var(--frost-ink)}
+.v3 .photo-acc .acc-sum:hover .acc-icon{background:rgba(29,29,31,.06)}
+@media (max-width:600px){.v3 .photo-acc .acc>.acc-sum{padding:0}.v3 .photo-acc .acc-head{padding:16px 8px 16px 16px}.v3 .photo-acc .acc-icon{margin:16px 16px 16px 0}}
+@media (min-width:901px){.v3 .photo-acc .acc>.acc-sum{min-height:0;padding:0}}
+
+/* Phone: cream panel sits just under the photo (slight overlap) so the image stays fully visible */
+@media (max-width:700px){
+  .v3 .hero-atelier{display:flex;flex-direction:column;align-items:stretch;height:auto;min-height:0;background:var(--frost-cream);overflow:visible}
+  .v3 .hero-stage{position:relative;inset:auto;height:min(46svh,430px);overflow:hidden;width:100%;flex:none}
+  .v3 .hero-over{
+    position:relative;left:auto;right:auto;bottom:auto;top:auto;
+    display:block;width:auto;padding:0 20px 32px;margin:-44px 0 0;z-index:3;max-width:none
+  }
+  .v3 .hero-over .frost{
+    width:100%;max-width:none;padding:28px 24px 30px;
+    background:var(--frost-bg-solid);-webkit-backdrop-filter:none;backdrop-filter:none;
+    height:auto;min-height:0;box-sizing:border-box;
+  }
+  .v3 .hero-over .frost h1{min-height:calc(3 * 1.12em);font-size:clamp(32px,8.4vw,36px)}
+  .v3 .hero-over .frost .lede{min-height:0;font-size:15px;line-height:1.45}
+  .v3 .hero-over .hero-actions{min-height:calc(44px + 12px + 44px)}
+  .v3 .hero-over .frost{display:block}
+  .v3 .hero-over .hero-portrait{display:block;margin:0 0 12px;width:80px;height:80px;max-width:none;float:none;position:relative;inset:auto}
+  .v3 .hero-over .hero-portrait picture{position:static;inset:auto;width:auto;height:auto;display:block;opacity:1}
+  .v3 .hero-over .hero-portrait img{width:80px;height:80px;border-radius:50%;box-shadow:none;position:static;max-width:none}
+  .v3 .page-hero,.v3 .v4-peace,.v3 .img-band,.v3 .book-strip,.v3 .book-strip.v4-photo,.v3 .v4-svc-head{
+    display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0 0 28px;background:var(--frost-cream)
+  }
+  .v3 .page-hero > picture.bg,
+  .v3 .v4-peace > picture.bg,
+  .v3 .v4-svc-head > picture.bg,
+  .v3 .book-strip > picture.bg,
+  .v3 .img-band > picture,
+  .v3 .img-band > picture.bgp{
+    position:relative;inset:auto;width:100%;height:min(56vh,440px)
+  }
+  .v3 .page-hero-over,.v3 .band-over,.v3 .v4-peace .wrap,.v3 .book-strip .bs-row,.v3 .v4-svc-head .wrap{
+    margin: -40px 16px 0;width:auto;max-width:none;padding:28px 22px 30px;
+    background:var(--frost-bg-solid);-webkit-backdrop-filter:none;backdrop-filter:none
+  }
+  .v3 .v4-peace{text-align:left}
+  .v3 .v4-peace .wrap{text-align:left}
+  .v3 .book-strip .bs-row{flex-direction:column;align-items:flex-start}
+  .v3 .photo-sec > .wrap,.v3 .v4-dark > .wrap{margin: -36px 16px 0;padding:28px 22px 30px;width:auto}
+  .v3 .hero-over .hero-actions .btn{flex:1 1 100%;text-align:center}
+  .v3 .hero-stage .hero-pause{bottom:96px;z-index:4}
+}
+
+.v3 .nowrap{white-space:nowrap}
+.v3 h1,.v3 h2,.v3 .page-hero h1,.v3 .hero-over h1{text-wrap:balance}
+/* One primary (filled) and one secondary (ink outline). Light variants are the same pair on a photo. */
+.v3 .btn-outline,.v3 .btn-line,.v3 .btn-quiet{background:transparent;color:var(--ink);border:1px solid var(--ink);cursor:pointer}
+.v3 .btn-outline:hover,.v3 .btn-line:hover,.v3 .btn-quiet:hover{background:var(--ink);color:var(--white)}
+.v3 .btn,.v3 .btn-outline,.v3 .btn-line,.v3 .btn-quiet,.v3 .btn-light,.v3 .btn-line-light,.v3 .btn-book{min-height:44px}
+/* Sean 10:17 PM: crop the crystal header so black title sits on the pale ground, not a dark facet */
+.v3 .v4-svc-head>picture.bg img{object-position:50% 70%!important}
+.hero-pause{position:absolute;right:18px;bottom:18px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,169,110,.6);background:rgba(250,247,240,.86);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.hero-pause[hidden]{display:none}
+.hero-pause span{width:10px;height:12px;border-left:3px solid #1d1d1f;border-right:3px solid #1d1d1f;box-sizing:border-box}
+.hero-pause.is-paused span{width:0;height:0;border-left:11px solid #1d1d1f;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:0;margin-left:3px}
+.hero-pause:focus-visible{outline:2px solid #1d1d1f;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.hero-atelier .hero-stage picture{transition:none}}
+/* vibe audit 2026-11-27: one secondary heading scale (prose, depth rows and /book/ groups share 26-40px) and full-size touch targets on small buttons */
+.v3 .sub-page .prose h2,.v3 .depth-row h2,.v3 .v4-book .prose h2{font-size:clamp(26px,2.8vw,40px)}
+.v3 .btn-sm{min-height:44px;display:inline-flex;align-items:center}
+
+/* Testimonial avatars from the original /experiences/ page (preview, 2026-11-27 10:20 PM) */
+.v3 .tm-av-pic,.v3 .tm-av{width:72px;height:72px;flex:none;display:block}
+.v3 .tm-av{border-radius:50%;object-fit:cover}
+.v3 .tm-who{display:flex;flex-direction:column;gap:2px;min-width:0}
+.v3 .tm-av-note{font-size:12px;line-height:1.35;color:var(--ink2);letter-spacing:0;font-weight:400}
+
+/* At-your-location travel price (preview, 2026-11-27 10:26 PM) */
+.v3 .travel-note,.v3 .travel-book-status,.v3 .travel-book-result{margin:10px 0 0;font-size:15px;max-width:36em}
+.v3 .travel-book-primary{margin-top:12px}
+.v3 .travel-book-place{position:relative;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.v3 .travel-book-place[hidden]{display:none}
+.v3 .travel-book-place label{display:flex;flex-direction:column;gap:6px;font-size:15px;flex:1 1 16em;min-width:0}
+.v3 .travel-book-place input{font:inherit;padding:10px 12px;border:1px solid var(--line);width:100%;min-height:44px;box-sizing:border-box}
+.v3 .travel-book-suggest{position:absolute;left:0;right:0;top:100%;z-index:5;margin:0;padding:4px 0;list-style:none;background:#fff;border:1px solid var(--line);max-height:14em;overflow:auto;box-shadow:0 8px 24px rgba(20,16,20,.12)}
+.v3 .travel-book-suggest[hidden]{display:none}
+.v3 .travel-book-suggest button{display:block;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.35;padding:10px 12px;min-height:44px;border:0;background:transparent;cursor:pointer;color:inherit}
+.v3 .travel-book-suggest button[aria-selected="true"],.v3 .travel-book-suggest button:hover{background:#f4f0f0}
+.v3 .travel-book-geo{margin-top:10px;background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--ink2);text-decoration:underline;cursor:pointer;min-height:44px}
+.v3 .travel-book-continue[hidden]{display:none}
+.v3 .travel-book-continue{margin-top:12px}
+.v3 .travel-book-result{font-weight:500}
+.v3 .btn.is-disabled,a.btn.is-disabled{opacity:.55;pointer-events:none;cursor:not-allowed}
+.v3 .pkg-select{display:block;margin:0 0 16px;border:0;padding:0;min-width:0}
+.v3 .pkg-select legend{font:inherit;font-weight:500;margin:0 0 10px;padding:0}
+.v3 .pkg-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.v3 .pkg-option{display:flex;gap:10px;align-items:flex-start;margin:0;padding:14px 16px;border:1px solid var(--line);background:#fff;cursor:pointer;min-width:0}
+.v3 .pkg-option:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.v3 .pkg-option:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+.v3 .pkg-option input{margin-top:4px;flex:none;accent-color:var(--ink)}
+.v3 .pkg-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.v3 .pkg-name{font-weight:500}
+.v3 .pkg-price{font:500 20px "Libre Bodoni",Georgia,serif}
+.v3 .pkg-save{font-size:14px;color:var(--ink2)}
+.book-options>.pkg-select{flex:1 1 100%}
+@media (max-width:600px){.v3 .pkg-options{grid-template-columns:1fr}}
+
+.v3 .meet-sean{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);max-width:36em;flex:1 1 100%}
+.v3 .meet-sean-title{font-weight:500;margin:0 0 6px}
+.v3 .meet-sean-lead{margin:0 0 12px;font-size:15px;max-width:36em}
+.v3 .meet-sean-choices{display:flex;flex-wrap:wrap;gap:10px}
+.book-options>.meet-sean,.book-options>.travel-book{flex:1 1 100%}
+
+/* Mobile-first polish, 2026-11-28 (S23 Ultra ~412px). */
+@media (max-width:860px){
+  .v3 .eyebrow,.v3 .brand-tag,.v3 .foot-tag,.v3 .foot-title,.v3 .foot-links a{letter-spacing:.14em}
+  .v3 .nav-list>li>a,.v3 .sub-toggle,.v3 .mega li a{min-height:44px;display:flex;align-items:center}
+  .v3 .foot-links a,.v3 .foot-svc li a,.v3 .site-footer a{min-height:44px;display:inline-flex;align-items:center}
+  .v3 .site-footer{padding:56px 0 40px}
+  .v3 .foot{grid-template-columns:1fr;gap:28px}
+  .v3 .foot-svc{grid-template-columns:1fr 1fr;gap:20px 16px}
+  /* Homepage already has a Book a Session button in the hero — hide the floating bar so they are not stacked over the photo. */
+  html.v3:has(.hero-atelier) .book-float{display:none}
+  html.v3:has(.hero-atelier) body,html.v3:has(.hero-atelier) .site-footer{padding-bottom:40px}
+  body.nav-open{overflow:hidden;touch-action:none}
+}
+
+
+/* Home hero portrait: tight circular crop of sean-main, thin gold ring.
+   Override style.css .hero-atelier picture {position:absolute;inset:0} and .hero-portrait stretch. */
+.v3 .hero-over .frost{display:block;position:relative}
+.v3 .hero-over .hero-portrait{
+  margin:0 0 12px;padding:0;width:80px;height:80px;max-width:none;justify-self:auto;order:0;
+  position:relative;inset:auto;display:block
+}
+.v3 .hero-over .hero-portrait picture{
+  position:static;inset:auto;width:auto;height:auto;display:block;opacity:1;z-index:auto
+}
+.v3 .hero-over .hero-portrait img{
+  width:80px;height:80px;border-radius:50%;object-fit:cover;display:block;
+  border:2px solid #c9a96e;box-sizing:border-box;background:#d9d4c8;box-shadow:none;
+  position:static;inset:auto;max-width:none
+}
+/* Desktop-only homepage hero: center and lock the frost panel (min-width: 901px).
+   900px and below, including 768, keep the existing left/bottom (or phone) layout unchanged.
+   Header heights match the settled after-font wrap at each range so font swap cannot push the hero. */
+@media (min-width: 901px) {
+  .v3 .hero-atelier{
+    height:auto;
+    min-height:min(88vh,820px);
+    max-height:none;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .v3 .hero-stage{position:absolute;inset:0}
+  .v3 .hero-over{
+    position:relative;z-index:2;isolation:isolate;
+    left:auto;top:auto;right:auto;bottom:auto;
+    transform:none;
+    width:min(34rem, calc(100% - 48px));
+    margin:48px auto;
+    padding:0;text-align:left;
+    display:block;max-width:none;
+  }
+  .v3 .hero-over .frost{
+    display:grid;
+    grid-template-columns:1fr 104px;
+    grid-template-rows:auto auto auto auto;
+    column-gap:16px;align-items:start;
+    position:relative;
+    padding:24px 36px;
+  }
+  .v3 .hero-over .frost .eyebrow{grid-column:1/-1;grid-row:1}
+  .v3 .hero-over .frost h1{
+    grid-column:1/-1;grid-row:2;font-size:clamp(30px,2.6vw,42px);line-height:1.12;
+    min-height:0;margin:0 0 .28em;
+  }
+  .v3 .hero-over .frost .hero-ledes{
+    grid-column:1;grid-row:3;
+  }
+  .v3 .hero-over .frost .hero-ledes .lede{
+    grid-column:auto;grid-row:auto;
+    font-size:15px;line-height:1.42;min-height:0;
+    margin:0 0 0.85em;
+  }
+  .v3 .hero-over .frost .hero-ledes .lede:last-child{margin-bottom:0}
+  .v3 .hero-over .hero-actions{grid-column:1/-1;grid-row:4;margin-top:16px;min-height:44px;align-self:end;flex-wrap:nowrap}
+  .v3 .hero-over .hero-portrait{
+    grid-column:2;grid-row:3;position:relative;inset:auto;margin:0;width:104px;height:104px;
+    align-self:start;justify-self:end;z-index:1
+  }
+  .v3 .hero-over .hero-portrait picture{position:static;inset:auto;width:104px;height:104px;display:block;opacity:1}
+  .v3 .hero-over .hero-portrait img{width:104px;height:104px;border-radius:50%;box-shadow:none;position:static;max-width:none}
+  .hero-atelier .hero-stage picture[data-slide="coast-flowers-1"] img{object-position:45% 58%!important}
+  .hero-atelier .hero-stage picture[data-slide="salvia-1"] img{object-position:52% 42%!important}
+  .hero-atelier .hero-stage picture[data-slide="coast-bluff-1"] img{object-position:22% 42%!important}
+  .hero-atelier .hero-stage picture[data-slide="meadow-1"] img{object-position:32% 38%!important}
+  .hero-atelier .hero-stage picture[data-slide="coast-wildflowers-1"] img{object-position:70% 35%!important}
+  .hero-atelier .hero-stage picture[data-slide="sunset-beach-1"] img{object-position:32% 28%!important}
+}
+@media (min-width: 901px) and (max-width: 1019px) {
+  html.v3 .site-header{height:185px;min-height:185px;max-height:185px;box-sizing:border-box}
+  html.v3 .site-header .hdr{height:184px;min-height:184px;max-height:184px;box-sizing:border-box}
+}
+@media (min-width: 1020px) and (max-width: 1239px) {
+  html.v3 .site-header{height:119px;min-height:119px;max-height:119px;box-sizing:border-box}
+  html.v3 .site-header .hdr{height:118px;min-height:118px;max-height:118px;box-sizing:border-box}
+}
+@media (min-width: 1240px) {
+  html.v3 .site-header{height:69px;min-height:69px;max-height:69px;box-sizing:border-box}
+  html.v3 .site-header .hdr{height:68px;min-height:68px;max-height:68px;box-sizing:border-box}
+}
+
+/* Compact Partner: Madie dropdown; keep it relative so it hangs from that item, not the full header. */
+.v3 .nav-list>li.has-sub.nav-partner{position:relative}
+.v3 .nav-partner .mega-simple{
+  grid-template-columns:1fr;left:auto;right:0;min-width:18rem;width:max-content;max-width:min(22rem,90vw)
+}
+@media (max-width:860px){
+  .v3 .nav-partner .mega-simple{left:0;right:auto;min-width:0;width:auto;max-width:none;position:static}
+}
+
+/* Home: two area cards (Sessions, Classes). Cream frost, gold edge, Bodoni titles. Hero rules are untouched. */
+.v3 .home-areas{padding:64px 0 72px}
+.v3 .home-areas .card.img-card.home-area-card{
+  border:1px solid var(--frost-line);
+  background:var(--frost-cream);
+  box-shadow:0 18px 50px rgba(29,29,31,.08);
+  overflow:hidden
+}
+.v3 .home-areas .card.img-card.home-area-card h2{
+  font-family:"Libre Bodoni","Libre Bodoni Fallback","Bodoni Moda",Georgia,serif;
+  font-weight:400;font-size:clamp(28px,3vw,36px);margin:0 0 .3em;color:var(--frost-ink)
+}
+.v3 .home-areas .card.img-card.home-area-card .desc{margin:0 0 8px}
+
+/* Where to begin: eight cards in two columns from 641px up (four even rows). Phone stacks all eight. */
+@media (min-width:641px){
+  .v3 .home-areas .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Enlightenment band only: stack the frost card just under the photo at every width so the boardwalk, hut, and sunset stay visible. Photo stays bright; no dark overlay. Hero rules are untouched. */
+@media (min-width:701px){
+  .v3 .v4-peace{
+    display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+    min-height:0;padding:0 0 36px;background:var(--frost-cream)
+  }
+  .v3 .v4-peace > picture.bg{
+    position:relative;inset:auto;width:100%;height:clamp(440px,40vw,560px)
+  }
+  .v3 .v4-peace .wrap{
+    margin:-48px auto 0;width:auto;max-width:36rem;padding:32px 36px;
+    background:var(--frost-bg-solid);text-align:center
+  }
+}
+
+/* Space clearing price form (H&B and bulk packages). Light, no overlays. */
+.space-price{margin:1.5rem 0 0;padding:1.5rem 1.4rem;background:var(--frost-bg-solid,#f7f3ec);border:1px solid rgba(40,32,24,.08)}
+.space-price h2,.space-price h3{margin-top:0}
+.space-price .sp-help{margin:0 0 1.1rem;max-width:40rem}
+.space-price label{display:block;margin:0 0 .35rem;font-weight:600}
+.space-price input[type=number],.space-price input[type=text]{width:100%;max-width:20rem;padding:.65rem .8rem;font:inherit;border:1px solid rgba(40,32,24,.2);background:#fff;box-sizing:border-box}
+.space-price fieldset{border:0;padding:0;margin:1rem 0}
+.space-price legend{font-weight:600;margin:0 0 .4rem;padding:0}
+.space-price .sp-modes{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem}
+.space-price .sp-result{margin:1.2rem 0 0;padding:1rem 1.1rem;background:#fff;border:1px solid rgba(40,32,24,.1)}
+.space-price .sp-result[hidden],.space-price .sp-error[hidden],.space-price .sp-pay[hidden]{display:none}
+.space-price .sp-total{font-size:1.35rem;margin:.3rem 0}
+.space-price .sp-error{color:#8a1f11;margin:1rem 0 0}
+.space-price .sp-note{margin:.75rem 0 0;font-size:.95em}
+@media (max-width:700px){
+  .space-price{padding:1.15rem 1rem}
+  .space-price input[type=number],.space-price input[type=text]{max-width:none}
+}
+
+/* Bulk rate tables: keep .table-scroll from widening the page or hub cards */
+.table-scroll{max-width:100%;width:100%;box-sizing:border-box}
+.v3 .card.img-card .card-body{min-width:0}
+.space-price{max-width:100%;width:100%;box-sizing:border-box;min-width:0}
+
+/* Oracle page: six-deck gallery in the existing v4-fig column. Natural portrait, no crop, no overlay. */
+.v3 .v4-fig.v4-own.oracle-decks .oracle-decks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v3 .v4-fig.v4-own.oracle-decks img,
+.v3 .v4-fig.v4-own.oracle-decks .studio-photo{aspect-ratio:auto;object-fit:contain;height:auto;width:100%;margin:0}
+
+/* 2026-12-03 fix: CTA button in the Reservations strip rendered solid black with invisible text.
+   `.v3 .book-strip .bs-contact a{color:frost-ink}` (specificity 0,3,1) beat `.v3 .book-strip .btn-light` (0,3,0),
+   so the dark-filled button got dark text. Buttons inside .bs-contact now win in every link state. */
+.v3 .book-strip .bs-contact a.btn-light,
+.v3 .book-strip .bs-contact a.btn-light:link,
+.v3 .book-strip .bs-contact a.btn-light:visited,
+.v3 .book-strip .bs-contact a.btn-light:active,
+.v3 .book-strip .bs-contact a.btn-light:focus-visible{
+  background:var(--frost-ink);color:var(--frost-cream);-webkit-text-fill-color:var(--frost-cream);border-color:var(--frost-ink);text-decoration:none
+}
+.v3 .book-strip .bs-contact a.btn-light:hover{
+  background:transparent;color:var(--frost-ink);-webkit-text-fill-color:var(--frost-ink);border-color:var(--frost-ink)
+}
+.v3 .book-strip .bs-contact a.btn-line-light,
+.v3 .book-strip .bs-contact a.btn-line-light:link,
+.v3 .book-strip .bs-contact a.btn-line-light:visited,
+.v3 .book-strip .bs-contact a.btn-line-light:active,
+.v3 .book-strip .bs-contact a.btn-line-light:focus-visible{
+  background:transparent;color:var(--frost-ink);-webkit-text-fill-color:var(--frost-ink);border-color:var(--frost-ink);text-decoration:none
+}
+.v3 .book-strip .bs-contact a.btn-line-light:hover{
+  background:var(--frost-ink);color:var(--frost-cream);-webkit-text-fill-color:var(--frost-cream);border-color:var(--frost-ink)
+}
+.v3 .book-strip .bs-contact a.btn:focus-visible{outline:2px solid var(--frost-ink);outline-offset:3px}

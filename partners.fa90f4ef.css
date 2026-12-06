@@ -1,0 +1,73 @@
+/* Partners nav + hub/detail layout. Scoped only; does not change existing rules. */
+
+.nav-list > li.has-sub.nav-partner{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  position:relative;
+}
+.nav-partner .nav-parent-link{
+  flex:1 1 auto;
+}
+.nav-partner .sub-toggle.sub-caret-only{
+  flex:0 0 auto;
+  width:auto;
+  min-width:44px;
+  min-height:44px;
+  padding:0 8px;
+  justify-content:center;
+}
+.nav-partner .nav-tag{
+  display:block;
+  margin-top:2px;
+  font-size:12px;
+  line-height:1.35;
+  letter-spacing:0;
+  text-transform:none;
+  font-weight:400;
+  color:var(--ink2);
+}
+.nav-partner .mega-simple a{
+  padding-top:8px;
+  padding-bottom:8px;
+}
+
+@media (min-width:861px){
+  .nav-list > li.has-sub.nav-partner:hover > .mega,
+  .nav-list > li.has-sub.nav-partner:focus-within > .mega{
+    display:grid;
+  }
+  .nav-partner .nav-parent-link{
+    flex:0 1 auto;
+    width:auto;
+  }
+}
+
+@media (max-width:860px){
+  .nav-partner .mega.mega-simple{
+    flex-basis:100%;
+    width:100%;
+    position:static;
+    min-width:0;
+    max-width:none;
+  }
+}
+
+/* Hub overview cards */
+.partner-hub-grid{
+  margin-top:8px;
+}
+.partner-hub-card .card-body .facts{
+  margin:0 0 14px;
+  padding:0;
+  list-style:none;
+}
+.partner-hub-card .card-body .facts li{
+  margin:0 0 6px;
+  color:var(--ink2);
+  font-size:15px;
+  line-height:1.45;
+}
+.partner-detail .partner-note{
+  max-width:40rem;
+}
