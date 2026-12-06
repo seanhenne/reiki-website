@@ -14,3 +14,9 @@ Static HTML, CSS, and JavaScript hosted on Cloudflare Pages. Booking links go to
 - Payments, including Stripe payment links, plus Venmo, Zelle, cash, and check on the booking page
 - Testimonials
 - Privacy policy and a delete-account page
+
+## How the price finder works
+
+The live site runs on Cloudflare Pages in advanced mode. Production uses a generated worker that inlines the site files. The readable copy is `worker/_worker.js`, with those site files, headers, and redirects stubbed, and it is not named `_worker.js` at the repository root.
+
+`/api/travel/suggest` asks Photon for address suggestions, and those requests are rate limited. `/api/travel` asks OSRM for the driving route. The studio origin comes from the worker environment, not from this file. Media is served from KV through a private worker. The media key is set at build time and is not in this repository.
