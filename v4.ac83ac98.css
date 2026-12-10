@@ -567,3 +567,16 @@ html.v3, .v3 body, .v3{
   background:var(--frost-ink);color:var(--frost-cream);-webkit-text-fill-color:var(--frost-cream);border-color:var(--frost-ink)
 }
 .v3 .book-strip .bs-contact a.btn:focus-visible{outline:2px solid var(--frost-ink);outline-offset:3px}
+
+/* 2026-12-10: one short disclaimer above the footer. Tighter phone heroes so the sticky Book bar does not cover the title card, and less empty space under it. */
+section.home-disclaimer#disclaimer{padding:4px 0 48px;background:var(--white)}
+section.home-disclaimer#disclaimer p{margin:0;max-width:40rem;font-size:15px;line-height:1.5;color:var(--ink2)}
+@media (max-width:860px){
+  body{padding-bottom:92px}
+  section.home-disclaimer#disclaimer{padding-bottom:20px}
+}
+@media (max-width:700px){
+  .v3 .page-hero{padding-bottom:8px}
+  .v3 .page-hero + .band,.v3 .page-hero + section{padding-top:28px}
+  .v3 .band{padding-top:48px;padding-bottom:48px}
+}
